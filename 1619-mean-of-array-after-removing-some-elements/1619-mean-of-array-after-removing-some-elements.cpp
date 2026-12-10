@@ -1,18 +1,17 @@
 class Solution {
 public:
     double trimMean(vector<int>& arr) {
-        sort(arr.begin(),arr.end());
-        int n=arr.size();
-        int k=n/20;
+        sort(arr.begin(), arr.end());
         
-        arr.erase(arr.begin(),arr.begin()+k);
-        arr.erase(arr.end()-k,arr.end());
-        int   sum=0;
-        for (int i=0;i<arr.size();i++)
-        {
-            sum +=arr[i];
+        int n = arr.size();
+        int k = n / 20; 
+        
+        int sum = 0;
+       
+        for (int i = k; i < n - k; i++) {
+            sum += arr[i];
         }
-        double mean = (double)sum/arr.size();
-        return mean;
+    
+        return (double)sum / (n - 2 * k);
     }
 };
