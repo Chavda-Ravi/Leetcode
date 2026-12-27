@@ -1,14 +1,12 @@
 class Solution {
 public:
     int minOperations(vector<int>& nums, int k) {
-        sort(nums.begin(),nums.end());
-        int i=0;
-        int res=0;
-        while(nums[i]<k)
+        int count=0;
+        for (int &n:nums)
         {
-            res++;
-            i++;
+            if(n<k) count++;
         }
-        return res;
+        return count;
+
     }
 };
